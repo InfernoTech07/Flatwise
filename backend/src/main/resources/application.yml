@@ -1,0 +1,21 @@
+server:
+  port: ${PORT:8080}
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/flatwise}
+    username: ${DATABASE_USERNAME:flatwise}
+    password: ${DATABASE_PASSWORD:change-this-local-password}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+app:
+  cors:
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  demo-payments:
+    enabled: ${APP_DEMO_PAYMENTS_ENABLED:false}
